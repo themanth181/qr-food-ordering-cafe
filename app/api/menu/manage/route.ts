@@ -1,21 +1,14 @@
 import { NextResponse } from "next/server";
-import { staffSessionFromRequest } from "@/lib/auth";
 import { createMenuItem, listMenu, MenuInputError } from "@/lib/orders";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export function GET(request: Request) {
-  if (!staffSessionFromRequest(request)) {
-    return NextResponse.json({ error: "Staff sign-in required." }, { status: 401 });
-  }
+export function GET() {
   return NextResponse.json({ items: listMenu() });
 }
 
 export async function POST(request: Request) {
-  if (!staffSessionFromRequest(request)) {
-    return NextResponse.json({ error: "Staff sign-in required." }, { status: 401 });
-  }
   let payload: unknown;
   try {
     payload = await request.json();

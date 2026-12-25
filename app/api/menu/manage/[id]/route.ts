@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { staffSessionFromRequest } from "@/lib/auth";
 import { MenuInputError, updateMenuItem } from "@/lib/orders";
 
 export const runtime = "nodejs";
@@ -9,9 +8,6 @@ export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  if (!staffSessionFromRequest(request)) {
-    return NextResponse.json({ error: "Staff sign-in required." }, { status: 401 });
-  }
   const id = Number((await params).id);
   if (!Number.isSafeInteger(id) || id < 1) {
     return NextResponse.json({ error: "Invalid menu item." }, { status: 400 });

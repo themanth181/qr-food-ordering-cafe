@@ -1,15 +1,10 @@
 import Link from "next/link";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Coffee } from "lucide-react";
-import { readStaffToken, staffCookieName } from "@/lib/auth";
 import QrCodeManager from "./QrCodeManager";
 
 export const dynamic = "force-dynamic";
 
-export default async function QrCodesPage() {
-  const cookieStore = await cookies();
-  if (!readStaffToken(cookieStore.get(staffCookieName)?.value)) redirect("/login/vendor");
+export default function QrCodesPage() {
   const baseUrl = (process.env.WEBSITE_BASE_URL || "http://localhost:3000").replace(/\/+$/, "");
   return (
     <main className="qr-page">

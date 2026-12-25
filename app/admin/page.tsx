@@ -1,22 +1,14 @@
 import Link from "next/link";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 import { ArrowUpRight, Coffee, QrCode, Store } from "lucide-react";
-import LogoutButton from "@/app/LogoutButton";
-import { readStaffToken, staffCookieName } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminPage() {
-  const cookieStore = await cookies();
-  const session = readStaffToken(cookieStore.get(staffCookieName)?.value);
-  if (session?.role !== "admin") redirect("/login/admin");
-
+export default function AdminPage() {
   return (
     <main className="staff-hub">
       <header className="menu-nav">
         <Link href="/" className="brand"><span className="brand-mark"><Coffee size={18} /></span><span>INDIAN CAFE</span></Link>
-        <div className="staff-nav-actions"><span className="role-label compact-role">ADMIN</span><LogoutButton /></div>
+        <span className="role-label compact-role">PUBLIC DEMO</span>
       </header>
       <section className="staff-hub-intro">
         <h1>Your café,<br /><em>in good hands.</em></h1>

@@ -4,14 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Check, CircleDollarSign, Coffee, Radio, ReceiptText } from "lucide-react";
 import type { CafeOrder, InventoryRow } from "@/lib/orders";
-import type { StaffRole } from "@/lib/auth";
-import LogoutButton from "@/app/LogoutButton";
 
 type View = "all" | "unpaid" | "paid";
 const money = (amount: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(amount);
 
-export default function VendorDashboard({ role }: { role: StaffRole }) {
+export default function VendorDashboard() {
   const [orders, setOrders] = useState<CafeOrder[]>([]);
   const [stock, setStock] = useState<InventoryRow[]>([]);
   const [view, setView] = useState<View>("all");
@@ -96,7 +94,7 @@ export default function VendorDashboard({ role }: { role: StaffRole }) {
       <header className="menu-nav vendor-nav">
         <Link href="/" className="brand"><span className="brand-mark"><Coffee size={18} /></span><span>INDIAN CAFE</span></Link>
         <div className={`live-pill ${connected ? "is-live" : ""}`}><span />{connected ? "LIVE ORDER FEED" : "CONNECTING TO ORDERS"}</div>
-        <div className="vendor-header-links"><Link href="/vendor/menu" className="menu-nav-link">Menu & stock <ArrowUpRight size={15} /></Link><Link href="/qr-codes" className="menu-nav-link">Table QR codes <ArrowUpRight size={15} /></Link>{role === "admin" && <Link href="/admin" className="menu-nav-link">Admin</Link>}<span className="role-label compact-role">{role === "admin" ? "ADMIN" : "VENDOR"}</span><LogoutButton /></div>
+        <div className="vendor-header-links"><Link href="/vendor/menu" className="menu-nav-link">Menu & stock <ArrowUpRight size={15} /></Link><Link href="/qr-codes" className="menu-nav-link">Table QR codes <ArrowUpRight size={15} /></Link><Link href="/admin" className="menu-nav-link">Admin demo</Link><span className="role-label compact-role">PUBLIC DEMO</span></div>
       </header>
 
       <section className="vendor-intro">

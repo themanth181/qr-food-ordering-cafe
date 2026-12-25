@@ -1,5 +1,4 @@
-import { notFound } from "next/navigation";
-import StaffLogin from "./StaffLogin";
+import { notFound, redirect } from "next/navigation";
 
 export default async function StaffLoginPage({
   params,
@@ -8,5 +7,5 @@ export default async function StaffLoginPage({
 }) {
   const { role } = await params;
   if (role !== "vendor" && role !== "admin") notFound();
-  return <StaffLogin role={role} />;
+  redirect(role === "admin" ? "/admin" : "/vendor");
 }

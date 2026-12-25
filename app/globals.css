@@ -232,28 +232,8 @@ h1 em, h2 em { color: var(--caramel); font-weight: 500; }
 .add-round:disabled, .inline-quantity button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 .stock-note { margin-top: 8px; color: #a36b3f; font-size: 8px; font-weight: 700; letter-spacing: .08em; }
 
-.staff-nav-actions { display: flex; align-items: center; gap: 15px; }
 .role-label { padding: 6px 8px; background: #efe5d8; color: #79583d; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
 .compact-role { background: transparent; }
-.signout-button { min-height: 36px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid #dfd4c7; background: transparent; color: #716155; font-size: 9px; cursor: pointer; }
-.signout-button:hover { background: #f0e7db; }
-.signout-button:disabled { opacity: .55; cursor: wait; }
-.staff-login-page { min-height: 100vh; background: #f7f4ed; }
-.staff-login-wrap { width: min(930px, calc(100% - 60px)); min-height: calc(100vh - 68px); margin: 0 auto; padding: 55px 0; display: grid; grid-template-columns: 1fr .78fr; align-items: center; gap: 52px; }
-.staff-login-art { height: min(510px, 65vh); position: relative; overflow: hidden; background: #e9dfd1; }
-.staff-login-art img { width: 100%; height: 100%; object-fit: cover; }
-.staff-login-art span { position: absolute; right: 0; bottom: 0; padding: 11px 13px; background: var(--ink); color: #fff8ee; font-size: 8px; font-weight: 700; letter-spacing: .11em; }
-.staff-login-card { padding: 31px 0; }
-.staff-login-card .role-label { width: fit-content; display: flex; align-items: center; gap: 6px; }
-.staff-login-card h1 { margin: 22px 0 10px; font: 500 48px/1.06 var(--font-serif); letter-spacing: -.045em; }
-.staff-login-card > p { margin: 0 0 23px; color: #817365; font-size: 11px; line-height: 1.7; }
-.staff-login-card form { display: grid; gap: 9px; }
-.staff-login-card form > label { margin-top: 6px; color: #746556; font-size: 9px; font-weight: 700; }
-.staff-login-card form > input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #ded4c8; background: #fffdf8; color: var(--ink); font-size: 12px; }
-.staff-submit { width: 100%; margin-top: 10px; }
-.staff-login-switch { margin-top: 18px; color: #88796a; font-size: 10px; }
-.staff-login-switch a { color: #79583d; font-weight: 700; }
-.staff-login-foot { margin-top: 38px; padding-top: 13px; border-top: 1px solid #e3dacd; color: #9a8d80; font-size: 8px; font-weight: 700; letter-spacing: .1em; }
 .staff-hub, .menu-editor-page { min-height: 100vh; background: #f7f4ed; }
 .staff-hub-intro { max-width: 970px; margin: 0 auto; padding: 72px 30px 38px; }
 .staff-hub-intro h1, .menu-editor-intro h1 { margin: 0; font: 500 62px/1.03 var(--font-serif); letter-spacing: -.05em; }
@@ -364,13 +344,11 @@ h1 em, h2 em { color: var(--caramel); font-weight: 500; }
   .live-pill { flex: 0 0 auto; gap: 0; font-size: 0; white-space: nowrap; }
   .live-pill span { width: 8px; height: 8px; }
   .vendor-header-links { flex: 0 0 auto; gap: 10px; }
-  .vendor-header-links .menu-nav-link, .vendor-header-links .signout-button { white-space: nowrap; }
+  .vendor-header-links .menu-nav-link { white-space: nowrap; }
   .inventory-section { margin-inline: 30px; }
   .inventory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .staff-hub-intro { padding-top: 58px; }
   .menu-editor-intro { padding-top: 37px; }
-  .staff-login-wrap { gap: 30px; }
-  .staff-login-card h1 { font-size: 42px; }
   .qr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
@@ -460,13 +438,6 @@ h1 em, h2 em { color: var(--caramel); font-weight: 500; }
   .inventory-item > div b { font-size: 9px; }
   .inventory-quantity { font-size: 10px; }
   .vendor-page .menu-footer { margin-inline: 14px; }
-  .staff-login-page .menu-nav { padding-inline: 17px; }
-  .staff-login-wrap { width: min(440px, calc(100% - 34px)); min-height: auto; padding: 26px 0 40px; display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
-  .staff-login-art { height: 180px; }
-  .staff-login-card { padding: 5px 4px; }
-  .staff-login-card h1 { margin-top: 16px; font-size: 39px; }
-  .staff-login-card > p { margin-bottom: 17px; }
-  .staff-login-foot { margin-top: 26px; }
   .orders-section { padding: 0 14px; }
   .orders-heading { align-items: stretch; flex-direction: column; gap: 14px; }
   .orders-heading h2 { font-size: 30px; }
@@ -491,9 +462,7 @@ h1 em, h2 em { color: var(--caramel); font-weight: 500; }
   .staff-hub-card .hub-icon { width: 34px; height: 34px; }
   .staff-hub-card b { font-size: 15px; }
   .staff-hub-card small { max-width: 260px; font-size: 9px; line-height: 1.45; }
-  .staff-nav-actions { gap: 5px; }
   .compact-role { display: none; }
-  .logout-button { min-height: 34px; padding-inline: 9px; font-size: 9px; }
   .menu-editor-intro { padding: 31px 18px 19px; }
   .menu-editor-intro h1 { font-size: 43px; }
   .menu-editor-intro > p { font-size: 10px; }

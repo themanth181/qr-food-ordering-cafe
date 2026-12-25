@@ -24,17 +24,23 @@ const server = spawn(
   {
     cwd: process.cwd(),
     env: {
-      ...process.env,
+      ...Object.fromEntries(
+        Object.entries(process.env).filter(
+          ([key]) =>
+            ![
+              "VENDOR_USERNAME",
+              "VENDOR_PASSWORD",
+              "ADMIN_USERNAME",
+              "ADMIN_PASSWORD",
+              "AUTH_SECRET",
+            ].includes(key),
+        ),
+      ),
       CAFE_DATABASE_PATH: databasePath,
       NEXT_TELEMETRY_DISABLED: "1",
       PORT: String(port),
       HOSTNAME: "127.0.0.1",
       WEBSITE_BASE_URL: "https://morrow.example",
-      VENDOR_USERNAME: "test-vendor",
-      VENDOR_PASSWORD: "test-vendor-password",
-      ADMIN_USERNAME: "test-admin",
-      ADMIN_PASSWORD: "test-admin-password",
-      AUTH_SECRET: "smoke-test-only-secret-that-is-at-least-32-characters-long",
     },
     stdio: "ignore",
     windowsHide: true,
@@ -70,42 +76,12 @@ try {
     ["Burgers", "Coffee", "Cold Drinks", "Desserts", "Pizza", "Sandwiches"].sort(),
   );
 
-  const unauthorizedOrders = await fetch(`${base}/api/orders`);
-  assert.equal(unauthorizedOrders.status, 401);
-  const unauthorizedMenu = await fetch(`${base}/api/menu/manage`);
-  assert.equal(unauthorizedMenu.status, 401);
-  const badLogin = await fetch(`${base}/api/auth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ role: "vendor", username: "wrong", password: "wrong" }),
-  });
-  assert.equal(badLogin.status, 401);
-  const vendorLogin = await fetch(`${base}/api/auth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      role: "vendor",
-      username: "test-vendor",
-      password: "test-vendor-password",
-    }),
-  });
-  assert.equal(vendorLogin.status, 200);
-  const vendorCookie = vendorLogin.headers.get("set-cookie")?.split(";")[0];
-  assert.ok(vendorCookie?.startsWith("morrow_staff="), "vendor login creates a staff session");
-  const adminLogin = await fetch(`${base}/api/auth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      role: "admin",
-      username: "test-admin",
-      password: "test-admin-password",
-    }),
-  });
-  assert.equal(adminLogin.status, 200);
-  const adminCookie = adminLogin.headers.get("set-cookie")?.split(";")[0];
-  assert.ok(adminCookie?.startsWith("morrow_staff="), "admin login creates a staff session");
-  assert.equal((await fetch(`${base}/admin`, { headers: { Cookie: adminCookie } })).status, 200);
-  assert.equal((await fetch(`${base}/admin`, { headers: { Cookie: vendorCookie } })).url.endsWith("/login/admin"), true);
+  assert.equal((await fetch(`${base}/vendor`)).status, 200);
+  assert.equal((await fetch(`${base}/admin`)).status, 200);
+  assert.equal((await fetch(`${base}/vendor/menu`)).status, 200);
+  assert.equal((await fetch(`${base}/login/vendor`, { redirect: "manual" })).status, 307);
+  assert.equal((await fetch(`${base}/login/admin`, { redirect: "manual" })).status, 307);
+  assert.equal((await fetch(`${base}/api/auth/login`)).status, 404);
 
   for (let table = 1; table <= 6; table += 1) {
     const response = await fetch(`${base}/table/${table}`);
@@ -115,18 +91,13 @@ try {
   }
   assert.equal((await fetch(`${base}/table/7`)).status, 404);
 
-  assert.equal((await fetch(`${base}/qr-codes`, { redirect: "manual" })).status, 307);
-  const qrResponse = await fetch(`${base}/qr-codes`, { headers: { Cookie: adminCookie } });
+  const qrResponse = await fetch(`${base}/qr-codes`);
   assert.equal(qrResponse.status, 200);
   const qrHtml = await qrResponse.text();
   assert.equal((qrHtml.match(/class="qr-card"/g) ?? []).length, 6);
   assert.ok(qrHtml.includes("https://morrow.example"), "QR manager uses the configured site URL");
 
-  const unauthorizedStream = await fetch(`${base}/api/orders/stream`);
-  assert.equal(unauthorizedStream.status, 401);
-  const eventResponse = await fetch(`${base}/api/orders/stream`, {
-    headers: { Cookie: vendorCookie },
-  });
+  const eventResponse = await fetch(`${base}/api/orders/stream`);
   assert.equal(eventResponse.status, 200);
   assert.match(eventResponse.headers.get("content-type") ?? "", /text\/event-stream/);
   reader = eventResponse.body.getReader();
@@ -156,16 +127,14 @@ try {
       if (item?.stockQuantity === quantity) return event;
     }
   };
-  const staffMenuResponse = await fetch(`${base}/api/menu/manage`, {
-    headers: { Cookie: vendorCookie },
-  });
+  const staffMenuResponse = await fetch(`${base}/api/menu/manage`);
   assert.equal(staffMenuResponse.status, 200);
   assert.equal((await staffMenuResponse.json()).items.length, 12);
   const first = items[0];
   const editedPrice = first.price + 1.25;
   const updateFirst = await fetch(`${base}/api/menu/manage/${first.id}`, {
     method: "PATCH",
-    headers: { "Content-Type": "application/json", Cookie: vendorCookie },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       ...first,
       price: editedPrice,
@@ -178,7 +147,7 @@ try {
 
   const newMenuItem = await fetch(`${base}/api/menu/manage`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Cookie: vendorCookie },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       category: "Desserts",
       name: "Test Cookie",
@@ -244,13 +213,13 @@ try {
 
   const ackResponse = await fetch(`${base}/api/orders/${order.id}`, {
     method: "PATCH",
-    headers: { "Content-Type": "application/json", Cookie: vendorCookie },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "acknowledge" }),
   });
   assert.equal((await ackResponse.json()).order.acknowledged, true);
   const paidResponse = await fetch(`${base}/api/orders/${order.id}`, {
     method: "PATCH",
-    headers: { "Content-Type": "application/json", Cookie: vendorCookie },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "paid" }),
   });
   assert.equal((await paidResponse.json()).order.paymentStatus, "paid");
@@ -262,7 +231,7 @@ try {
     0,
   );
   assert.equal(database.prepare("SELECT COUNT(*) AS count FROM menu_items").get().count, 13);
-  console.log("Passed: staff login and route guards, six table routes and QR cards, menu CRUD/image uploads, stock validation/decrement, live vendor updates, totals, and SQLite persistence.");
+  console.log("Passed: public demo access without credentials, six table routes and QR cards, menu CRUD/image uploads, stock validation/decrement, live vendor updates, totals, and SQLite persistence.");
 } finally {
   await reader?.cancel();
   database?.close();

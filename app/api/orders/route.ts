@@ -1,14 +1,10 @@
 import { NextResponse } from "next/server";
-import { staffSessionFromRequest } from "@/lib/auth";
 import { createOrder, listInventory, listOrders, OrderInputError } from "@/lib/orders";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export function GET(request: Request) {
-  if (!staffSessionFromRequest(request)) {
-    return NextResponse.json({ error: "Staff sign-in required." }, { status: 401 });
-  }
+export function GET() {
   return NextResponse.json({ orders: listOrders(), stock: listInventory() });
 }
 

@@ -1,14 +1,9 @@
-import { staffSessionFromRequest } from "@/lib/auth";
 import { getOrderEvents, listInventory, listOrders } from "@/lib/orders";
-import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export function GET(request: Request) {
-  if (!staffSessionFromRequest(request)) {
-    return NextResponse.json({ error: "Staff sign-in required." }, { status: 401 });
-  }
   const encoder = new TextEncoder();
   let closeStream = () => {};
   const stream = new ReadableStream<Uint8Array>({

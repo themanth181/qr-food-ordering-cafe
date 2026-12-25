@@ -5,8 +5,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Check, Coffee, Plus, Save, Upload } from "lucide-react";
 import type { MenuRow } from "@/lib/orders";
 import { categories, type Category } from "@/lib/menu";
-import type { StaffRole } from "@/lib/auth";
-import LogoutButton from "@/app/LogoutButton";
 
 type NewItem = Omit<MenuRow, "id">;
 
@@ -72,7 +70,7 @@ function ImagePicker({
   );
 }
 
-export default function VendorMenuManager({ role }: { role: StaffRole }) {
+export default function VendorMenuManager() {
   const [items, setItems] = useState<MenuRow[]>([]);
   const [newItem, setNewItem] = useState<NewItem>(blankItem);
   const [loading, setLoading] = useState(true);
@@ -158,10 +156,10 @@ export default function VendorMenuManager({ role }: { role: StaffRole }) {
     <main className="menu-editor-page">
       <header className="menu-nav vendor-nav">
         <Link href="/" className="brand"><span className="brand-mark"><Coffee size={18} /></span><span>INDIAN CAFE</span></Link>
-        <div className="staff-nav-actions"><span className="role-label compact-role">{role === "admin" ? "ADMIN" : "VENDOR"}</span><LogoutButton /></div>
+        <span className="role-label compact-role">PUBLIC DEMO</span>
       </header>
       <section className="menu-editor-intro">
-        <Link href={role === "admin" ? "/admin" : "/vendor"} className="back-link"><ArrowLeft size={14} /> {role === "admin" ? "Admin home" : "Order board"}</Link>
+        <Link href="/vendor" className="back-link"><ArrowLeft size={14} /> Order board</Link>
         <h1>Menu & <em>stock.</em></h1>
         <p>Changes show up on every table menu straight away. Stock only comes down when an order is placed.</p>
         <div className="menu-editor-links"><Link href="/vendor">Live orders <ArrowUpRight size={14} /></Link><Link href="/qr-codes">Table QR codes <ArrowUpRight size={14} /></Link></div>

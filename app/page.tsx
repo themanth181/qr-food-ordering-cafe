@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Coffee, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Coffee } from "lucide-react";
 
 export default function HomePage() {
   return (
@@ -9,10 +9,10 @@ export default function HomePage() {
           <span className="brand-mark"><Coffee size={18} strokeWidth={2.2} /></span>
           <span>INDIAN CAFE</span>
         </Link>
-        <span className="nav-note">DEMO MENU · SAMPLE PRICES</span>
+        <span className="nav-note">PUBLIC DEMO · SAMPLE PRICES</span>
         <div className="staff-entry-links">
-          <Link href="/login/vendor" className="quiet-link">Vendor login <ArrowUpRight size={14} /></Link>
-          <Link href="/login/admin" className="quiet-link">Admin login <ShieldCheck size={14} /></Link>
+          <Link href="/vendor" className="quiet-link">Vendor dashboard <ArrowUpRight size={14} /></Link>
+          <Link href="/admin" className="quiet-link">Admin demo <ArrowUpRight size={14} /></Link>
         </div>
       </nav>
 
