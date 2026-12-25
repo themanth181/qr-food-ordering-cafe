@@ -30,7 +30,7 @@ Keep the computer and phone on the same Wi-Fi. The configured QR base URL must b
 
 ## Vercel deployment
 
-For a Vercel preview, configure `WEBSITE_BASE_URL` with the deployed HTTPS URL and set `VENDOR_USERNAME`, `VENDOR_PASSWORD`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and a unique `AUTH_SECRET` (at least 32 characters) in the Vercel project settings. Do not upload `.env.local`.
+`vercel.json` selects the Next.js framework and leaves output handling to Vercel, avoiding a static `public` output-directory check. Configure `WEBSITE_BASE_URL` with the deployed HTTPS URL and set `VENDOR_USERNAME`, `VENDOR_PASSWORD`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and a unique `AUTH_SECRET` (at least 32 characters) in the Vercel project settings. Do not upload `.env.local`.
 
 This prototype stores data in a local SQLite file and sends live updates through a process-local event stream. Vercel functions use ephemeral, isolated instances, so menu edits, orders, stock, and live updates are not reliably shared or persistent there. Before using a Vercel deployment for real café orders, replace SQLite with a managed persistent database and the in-process event stream with a shared realtime service or polling.
 
